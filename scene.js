@@ -381,8 +381,8 @@ let settle = 0; const seen = new T.Vector3(9e9), seenQ = new T.Quaternion();
 /* quality rungs: r = share of the screen's pixels each way, aa = smoothing, m = mirror size, me = mirror every n frames, sh = shadows every n frames, sm = shadow map */
 const RUNGS = [{ r: 1, aa: 4, m: .7, me: 1, sh: 1, sm: phone ? 2048 : 4096 }, { r: 1, aa: 2, m: .5, me: 1, sh: 2, sm: 2048 },
   { r: .95, a: .78, m: .42, me: 1, sh: 2, sm: 2048 }, { r: .84, a: .70, m: .42, me: 1, sh: 2, sm: 2048 }, { r: .74, a: .55, m: .42, me: 2, sh: 3, sm: 1024 }, { r: .66, a: .5, m: .42, me: 2, sh: 3, sm: 1024 }, { r: .58, a: .46, m: .42, me: 2, sh: 4, sm: 1024 }, { r: .5, a: .42, m: .42, me: 3, sh: 5, sm: 1024 }]; const full = dpr;
-let rung = asked !== null ? clamp(+asked | 0, 0, 7) : 0, Q = RUNGS[rung], ready = 0, since = 0; gl.shadowMap.autoUpdate = false;
-const setRung = n => { rung = n; canvas.dataset.quality = n; U.lo.value = n > 3 ? 1 : 0; Q = RUNGS[n]; grade.uniforms.fx.value = Q.aa ? 0 : 1; dpr = Math.max(n < 2 ? Math.min(1, full) : .5, full * Q.r); if (film.samples !== (Q.aa || 0)) { film.samples = Q.aa || 0; film.dispose(); } if (sun.shadow.mapSize.x !== Q.sm) { sun.shadow.mapSize.setScalar(Q.sm); sun.shadow.map?.dispose(); sun.shadow.map = null; } size(); tock = 0; };
+let rung = asked !== null ? clamp(+asked | 0, 0, 7) : 0, Q = RUNGS[rung], ready = 0, since = 0, later = null; gl.shadowMap.autoUpdate = false;
+const setRung = n => { rung = n; canvas.dataset.quality = n; U.lo.value = n > 3 ? 1 : 0; Q = RUNGS[n]; grade.uniforms.fx.value = Q.aa ? 0 : 1; dpr = Math.max(n < 2 ? Math.min(1, full) : .5, full * Q.r); if (film.samples !== (Q.aa || 0)) { film.samples = Q.aa || 0; film.dispose(); } if (sun.shadow.mapSize.x !== Q.sm) { sun.shadow.mapSize.setScalar(Q.sm); sun.shadow.map?.dispose(); sun.shadow.map = null; } size(); tock = 0; later = null; };
 const size = () => { W = innerWidth; H = innerHeight; gl.setPixelRatio(dpr); gl.setSize(W, H, false); const k = Q.m; rt.setSize(Math.max(2, W * dpr * k | 0), Math.max(2, H * dpr * k | 0)); seen.set(9e9, 0, 0); const fw2 = W * dpr | 0, fh2 = H * dpr | 0; film.setSize(direct ? 2 : fw2, direct ? 2 : fh2); const fit = (l, k) => { const aw = Math.max(2, fw2 * k | 0), ah = Math.max(2, fh2 * k | 0); l.t.setSize(aw, ah); l.s.setSize(aw, ah); l.a.setSize(aw >> 1 || 1, ah >> 1 || 1); l.b.setSize(aw >> 1 || 1, ah >> 1 || 1); }; fit(going, Q.a || 0); fit(resting, Q.a ? Math.min(.9, Q.a * 1.4) : 0); f1.setSize(Q.a ? 2 : fw2 >> 2, Q.a ? 2 : fh2 >> 2); f2.setSize(Q.a ? 2 : fw2 >> 2, Q.a ? 2 : fh2 >> 2); b1.setSize(fw2 >> 2, fh2 >> 2); b2.setSize(fw2 >> 2, fh2 >> 2); b3.setSize(fw2 >> 3, fh2 >> 3); b4.setSize(fw2 >> 3, fh2 >> 3); cam.aspect = W / H; };
 let lastW = 0; const onSize = () => { if (innerWidth === lastW && Math.abs(innerHeight - H) < 120 && phone) return; lastW = innerWidth; size(); }; addEventListener('resize', onSize); onSize();
 const mouse = { x: 0, y: 0, sx: 0, sy: 0, on: 0 }; if (!low) addEventListener('pointermove', e => { mouse.x = e.clientX / W * 2 - 1; mouse.y = e.clientY / H * 2 - 1; mouse.on = 1; }, { passive: true });
@@ -392,10 +392,10 @@ let sumT = 0, judged = 0, calmFor = 0, t = 0, last = 0, cur = null, intro = 0, s
 /* start-up. The page shows a still while shaders compile in the background; then a few real frames are timed to find the rung this machine can hold */
 const parts = [camp, smoke, drizzle, bloom, herd, water, ...notes.flat().map(n => n.im)];
 /* keep the page itself smooth. When refreshes come late: first draw a little smaller; if that is not enough, draw every second refresh, evenly, so scrolling always has room */
-let aim = 0, half = weak && asked === null ? 1 : 0, odd = 0, seenAt = 0, late = 0, tries = 0; const pace = now => { const d = now - seenAt; seenAt = now; if (asked !== null || d > 120 || now - since < 1500 || stay.hidden) { if (d > 120) frames = sumT = 0; return; }
+let aim = 0, half = low && asked === null ? 1 : 0, odd = 0, seenAt = 0, late = 0, tries = 0; const pace = now => { const d = now - seenAt; seenAt = now; if (asked !== null || d > 120 || now - since < 1500 || stay.hidden) { if (d > 120) frames = sumT = 0; return; }
   sumT += d; if (++frames < 60) return; const avg = sumT / frames; frames = sumT = 0;
-  if (avg > 19) { calmFor = 0; late++; if (half) { if (late > 1 && rung < RUNGS.length - 1) { late = 0; setRung(rung + 1); } } else if (rung < 2 || !judged && rung < RUNGS.length - 1) { judged = 1; setRung(rung + 1); } else { half = 1; tries++; late = 0; if (judged && rung > 5) setRung(rung - 1); } }
-  else if (avg < 17.6) { late = 0; calmFor++; if (half && low && rung > 5 && calmFor > 5) { calmFor = 0; setRung(rung - 1); } else if (half && calmFor > 7 && tries < 2) { half = 0; judged = calmFor = 0; } else if (!half && calmFor > 9 && rung > (low ? 4 : 0) && !gaveUp[rung]) { gaveUp[rung] = 1; judged = calmFor = 0; setRung(rung - 1); } } };
+  if (avg > 18.6) { calmFor = 0; late++; if (half) { if (late > 1 && rung < RUNGS.length - 1) { late = 0; setRung(rung + 1); } } else if (rung < 2 || !judged && rung < 5) { judged = 1; setRung(rung + 1); } else { half = 1; tries++; late = 0; } }
+  else if (avg < 17.6) { late = 0; calmFor++; if (settle > 0) return; /* only ever sharpen while nothing moves */ if (half && low && rung > 5 && calmFor > 12 && tries < 3) { calmFor = 0; tries++; setRung(rung - 1); } else if (half && !weak && calmFor > 8 && tries < 2) { half = 0; tries++; judged = calmFor = 0; } else if (!half && calmFor > 9 && rung > (low ? 4 : 0) && !gaveUp[rung]) { gaveUp[rung] = 1; judged = calmFor = 0; setRung(rung - 1); } } };
 let warm = 0; const warmUp = () => { warm = 1; engrave(); const was = parts.map(o => o.visible); parts.forEach(o => o.visible = true); const jobs = []; try { gl.setRenderTarget(film); jobs.push(gl.compileAsync(scene, cam)); for (const m of [bright, blur, soften, bokeh, compose, grade]) { quad.material = m; gl.setRenderTarget(m === grade ? null : b1); jobs.push(gl.compileAsync(qs, qc)); } } catch {} gl.setRenderTarget(null); parts.forEach((o, i) => o.visible = was[i]); const f = document.fonts ? Promise.race([document.fonts.load('80px "Aref Ruqaa"', 'قطرة Qatra'), new Promise(r => setTimeout(r, 3000))]).then(engrave, () => {}) : 0; Promise.race([Promise.allSettled([...jobs, f]), new Promise(r => setTimeout(r, 15000))]).then(() => warm = 2); };
 const px = new Uint8Array(4), tiny = new T.WebGLRenderTarget(32, 32, { type: HF }); let primed = 0; const actors = [sand, sky, flacon, rug, ...parts];
 /* draw each thing once, very small, one per frame, so no single frame has to prepare everything */
@@ -404,7 +404,7 @@ const tryOut = now => { if (primed < actors.length) return prime(); const g = gl
   if (asked === null) rung = low ? 5 : 0; setRung(rung);
   if (asked === null && !weak && !phone) for (;;) { for (let i = 0; i < 3; i++) draw(now); sync(); const a = performance.now(); for (let i = 0; i < 3; i++) draw(now); sync(); const ms = (performance.now() - a) / 3; if (ms < 9 || rung > 3) break; setRung(rung + (ms > 24 ? 3 : ms > 14 ? 2 : 1)); }
   stay.hidden = hid; ready = 1; last = 0; since = performance.now(); };
-const frame = now => { requestAnimationFrame(frame); if (document.hidden) return; if (warm < 2) return warm || warmUp(); if (!ready) return tryOut(now); pace(now); if (half && (odd ^= 1)) return; draw(now); };
+const frame = now => { requestAnimationFrame(frame); if (document.hidden) return; if (warm < 2) return warm || warmUp(); if (!ready) return tryOut(now); pace(now); if (later) { const f = later; later = null; return f(); } if (half && !Q.a && (odd ^= 1)) return; draw(now); };
 const draw = now => {
   const raw = last ? Math.max(0, (now - last) / 1000) : .016; last = now; const dt = Math.min(raw, .09);
   if (stay.hidden || ready && document.documentElement.classList.contains('open')) return;
@@ -458,12 +458,14 @@ const draw = now => {
     const L = going1 ? going : resting;
     if (going1 || beat === 0) { cam.layers.set(0); gl.shadowMap.needsUpdate = tock < 4 || beat === 0; gl.setRenderTarget(L.t); gl.render(scene, cam); gl.shadowMap.needsUpdate = false; }
     if (going1 || beat === 0) { const { t: ft, s: fs } = L; blurOf(ft, L.a, L.b); compose.uniforms.s.value = L.b.texture; compose.uniforms.px.value.set(1 / ft.width, 1 / ft.height); if (direct) { if (going1 ? tock & 1 || tock < 4 : tock & 4) glowOf(ft); const g = grade.uniforms; U.gdo.value = 1; U.gex.value = g.ex.value; U.gscr.value = g.scr.value; U.gtall.value = g.tall.value; U.gt.value = t; U.gpx.value.set(1 / fs.width, 1 / fs.height); } run(compose, ft, fs, 0, 0); U.gdo.value = 0; for (const m of [flatU, deepU]) { m.uniforms.a.value = fs.texture; m.uniforms.z.value = ft.depthTexture; } }
-    under.material = bloom.visible ? deepU : flatU;
+    const front = () => { under.material = bloom.visible ? deepU : flatU;
     cam.layers.set(1); cam.layers.enable(2); gl.setRenderTarget(direct ? null : film); gl.shadowMap.needsUpdate = false;
     if (direct) { U.gdo.value = 1; U.gpx.value.set(1 / canvas.width, 1 / canvas.height); }
-    gl.render(scene, cam); U.gdo.value = 0;
+    gl.render(scene, cam); U.gdo.value = 0; if (!direct) develop(lay); };
+    /* two halves of about the same weight, one per refresh, so neither can make a refresh late */
+    if (half && tock > 8 && (going1 || !weak)) later = front; else front();
   }
-  if (!direct) develop(lay); if (ready && !canvas.classList.contains('on')) { canvas.classList.add('on'); setTimeout(() => document.getElementById('poster')?.parentElement.setAttribute('hidden', ''), 900); }
+  if (!lay) develop(lay); if (ready && !canvas.classList.contains('on')) { canvas.classList.add('on'); setTimeout(() => document.getElementById('poster')?.parentElement.setAttribute('hidden', ''), 900); }
 };
 requestAnimationFrame(frame);
 } };
