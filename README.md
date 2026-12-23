@@ -1,6 +1,6 @@
 # Qatra
 
-**Live:** https://qatra-perfume.vercel.app
+**Live:** https://qatra-perfume-vert.vercel.app
 
 ![A glass perfume bottle on a dune at sunrise](img/cover.jpg)
 
