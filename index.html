@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Qatra: a country in one drop</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Four perfumes from four places in Qatar, and a bottle you can put your name on. A concept website by Muhammad Aawaiz Ijaz.">
+<meta name="author" content="Muhammad Aawaiz Ijaz">
+<meta name="theme-color" content="#5c0f2a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://qatra-perfume.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qatra: a country in one drop">
+<meta property="og:description" content="One glass bottle on a dune while Qatar changes around it. A scroll-driven 3D concept shop by Muhammad Aawaiz Ijaz.">
+<meta property="og:url" content="https://qatra-perfume.vercel.app/">
+<meta property="og:image" content="https://qatra-perfume.vercel.app/img/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Readex+Pro:wght@160..700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2c0613;--maroon:#5c0f2a;--saffron:#f2a900;--sea:#0b6470;--foam:#cfeee9;--leaf:#c6dc62;--moss:#24390b;--white:#fff;
+--display:"Aref Ruqaa",Georgia,serif;--body:"Readex Pro",system-ui,sans-serif;--rw:64px;--gut:max(5.6vw,112px);--rr:calc((var(--gut) - var(--rw))/2);--ease:cubic-bezier(.6,0,.12,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#b98566;color:var(--ink);font:350 16.5px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,fieldset,dl,dd,legend{margin:0;padding:0;border:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(3.2rem,7.6vw,7.4rem);line-height:.98;letter-spacing:-.012em}
+h2{font-size:clamp(2.5rem,5vw,4.9rem);line-height:1.02;letter-spacing:-.01em}
+h3{font-size:1.75rem}
+p{text-wrap:pretty}a{color:inherit}button,input{font:inherit;color:inherit}
+.ar{font-family:var(--display);font-weight:400;direction:rtl;unicode-bidi:isolate}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;padding:10px 16px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:0 26px;border:0;border-radius:9px;background:var(--saffron);color:var(--ink);font-weight:500;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.btn:hover{background:#ffc436}
+.btn.line{background:#2c061333;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}.btn.line:hover{background:#fff;color:var(--ink)}
+.btn.dark{background:var(--maroon);color:#fff}.btn.dark:hover{background:var(--ink)}
+.btn.done{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+#sea{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s;z-index:-1}#sea.on{opacity:1}
+#poster{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.pad{padding-inline:var(--gut)}
+
+/* top of the first screen: it scrolls away */
+.top{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px var(--gut);color:#fff}
+.mark{display:flex;align-items:center;gap:14px;text-decoration:none;font:400 2.1rem/1 var(--display)}
+.mark svg{width:26px;height:40px}
+.top nav{display:flex;gap:30px;align-items:center}
+.top nav a:not(.btn),.top nav button:not(.btn){background:none;border:0;padding:12px 0;cursor:pointer;text-decoration:none;background:linear-gradient(currentColor,currentColor) left bottom 8px/0 1.5px no-repeat;transition:background-size .3s var(--ease)}.top nav a:not(.btn):hover,.top nav button:not(.btn):hover{background-size:100% 1.5px}
+.top .btn{min-height:46px;padding:0 20px}.top .few{display:none}
+
+/* the ribbon: an Al Sadu weave that hangs lower the further you read, and opens into the menu */
+#ribbon{position:fixed;z-index:33;top:0;right:var(--rr);width:var(--rw);height:calc(100svh - 40px);transform:translateY(-104%);visibility:hidden;transition:transform .75s var(--ease),visibility .75s;pointer-events:none}
+.moved #ribbon{transform:none;visibility:visible}
+#ribbon .hang{position:absolute;inset:0;overflow:hidden;contain:strict}#ribbon .cloth{position:absolute;inset:0;transform:translateY(calc(196px - 100svh + 40px));will-change:transform}#ribbon .cloth:before{content:"";position:absolute;inset:0 0 15px;background:var(--sadu) center bottom/var(--rw) auto}
+#ribbon .fringe{position:absolute;left:0;right:0;bottom:0;height:16px;background-color:transparent;background:repeating-linear-gradient(90deg,#f3ece0 0 2px,#0000 2px 3px,#7c1226 3px 5px,#0000 5px 6.4px)}
+#ribbon button{position:absolute;left:-7px;right:-7px;height:54px;border:0;background:#fff;color:var(--ink);cursor:pointer;pointer-events:auto;font-weight:500;font-size:.94rem;line-height:1.1;transition:background .2s,color .2s;padding:0}
+#ribbon button:after{content:"";position:absolute;inset:4px;border:1.5px dashed #5c0f2a80;pointer-events:none}
+#ribbon button:hover{background:var(--saffron)}#ribbon .m{top:26px}#ribbon .b{top:92px}
+#ribbon button b{font-weight:500;font-variant-numeric:tabular-nums;display:block}
+.open #ribbon .b,.open #ribbon .hang{visibility:hidden}
+#sheet{position:fixed;inset:0;z-index:30;color:#fff;background:var(--ink);visibility:hidden;clip-path:inset(0 var(--rr) calc(100% - 180px) calc(100% - var(--rr) - var(--rw)));transition:clip-path .85s var(--ease),visibility 0s .85s;display:flex;flex-direction:column}
+.open #sheet{clip-path:inset(0);visibility:visible;transition:clip-path .85s var(--ease),visibility 0s}
+.open,.shop{overflow:hidden}
+.warp{flex:none;height:22px;background:var(--saduh) left center/auto 100%}
+#bands{flex:1;display:flex;flex-direction:column;min-height:0}
+#bands li{flex:1 1 0;display:flex;min-height:0}
+#bands a{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;align-items:center;gap:3vw;padding:0 calc(var(--gut) + 40px) 0 var(--gut);text-decoration:none;font:400 clamp(1.9rem,min(4.6vw,8.4vh),4.6rem)/1 var(--display);transition:padding .45s var(--ease),filter .2s}
+#bands a span{font:350 1.05rem/1.45 var(--body);max-width:26rem}#bands .ar{font-size:1.25em;line-height:1}
+#bands a:hover,#bands a:focus-visible{padding-left:calc(var(--gut) + 3vw);filter:brightness(1.08)}#bands a:focus-visible{outline-offset:-6px}
+#more{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:2px 3vw;padding:clamp(14px,2.4vh,28px) var(--gut);align-items:center}
+#more a:not(.btn){text-decoration:none;padding:9px 0;width:fit-content;border-bottom:1.5px solid #0000}#more a:not(.btn):hover{border-color:currentColor}#more .btn{grid-column:5;grid-row:1/3}
+
+/* story */
+.stop{display:flex;flex-direction:column;align-items:flex-start;color:#fff;padding:56svh var(--gut) 40svh;gap:50svh}
+.stop.r{align-items:flex-end}
+.stop .say{width:min(34rem,43vw)}
+.say h1+p{margin-top:1.7em!important}#wasm .say .ar{margin-bottom:.36em}.say p{margin-top:20px;font-size:1.1rem;max-width:29rem}
+.say .ar{display:block;font-size:clamp(7rem,15vw,15rem);line-height:1.02;width:fit-content;margin:0 0 .04em -.04em}
+.say h2{font-size:clamp(2rem,3.5vw,3.4rem)}
+.say .notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0 28px;max-width:32rem}
+.notes>div{border-top:1.5px solid #ffffffa6;padding-top:9px}.notes dt{font-weight:500}.notes dd{line-height:1.4}
+#drop{padding-top:0}#drop .say{width:min(48rem,58vw);min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:clamp(34px,8.5vh,92px)}
+#drop .say p{font-size:1.16rem;max-width:32rem}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* the second half of each stop is printed like the side of a perfume box */
+.box{width:min(35rem,46vw);background:var(--c,#fff);color:var(--i,var(--ink));padding:0 clamp(24px,2.6vw,42px) clamp(24px,2.6vw,38px)}
+.box:before{content:"";display:block;height:20px;margin:0 calc(-1*clamp(24px,2.6vw,42px)) clamp(22px,2.4vw,34px);background:var(--saduh) left center/auto 100%}
+.box h3{font-size:clamp(1.9rem,2.9vw,2.8rem);margin-bottom:16px}
+.box dl>div{border-top:1.5px solid color-mix(in srgb,currentColor 40%,transparent);padding:12px 0 14px;display:grid;grid-template-columns:9.4rem minmax(0,1fr);gap:4px 20px}
+.box dt{font-weight:500}
+.sea{--c:var(--sea);--i:#fff}.saf{--c:var(--saffron)}.mar{--c:var(--maroon);--i:#fff}.lea{--c:var(--leaf);--i:var(--moss)}
+
+/* solid pages */
+.solid{position:relative;z-index:2;background:#fff}
+.dune{position:absolute;left:0;bottom:calc(100% - 1px);display:block;width:100%;height:clamp(60px,11vw,170px)}
+.head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px 6vw;align-items:end;margin-bottom:clamp(30px,4vw,58px)}.head p{max-width:31rem;font-size:1.06rem}
+#why{padding-top:clamp(44px,5vw,84px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 6vw;align-items:start}
+#why h2{max-width:11ch}#why p{font-size:1.14rem;max-width:36rem}#why p+p{margin-top:1.1em}
+#why dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 3vw;margin-top:clamp(20px,3vw,44px)}#why dt{font:400 clamp(2.8rem,5vw,5rem)/1 var(--display);border-top:2px solid var(--ink);padding-top:16px}#why dd{margin-top:8px;max-width:15rem}
+
+#perfumes{padding-top:clamp(70px,8vw,130px)}
+.four{display:flex;height:clamp(600px,88svh,860px);margin-right:var(--gut)}
+.four article{position:relative;flex:1 1 0;overflow:hidden;color:var(--i);background:var(--c);transition:flex-grow .8s var(--ease);cursor:pointer}
+.four article.on{flex-grow:2.9;cursor:default}
+.four img{position:absolute;left:50%;top:0;height:100%;width:max(100%,42vw);max-width:none;object-fit:cover;object-position:50% 30%;transform:translateX(-50%)}
+.four .in{position:absolute;left:0;right:0;bottom:0;background:var(--c);padding:18px clamp(18px,2vw,34px) clamp(20px,2vw,30px)}
+.four .in:before{content:"";position:absolute;left:0;right:0;bottom:100%;height:18px;background:var(--saduh) left center/auto 100%}
+.four .hd{display:flex;align-items:baseline;justify-content:space-between;gap:14px;width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:400 clamp(1.9rem,2.8vw,3rem)/1.2 var(--display)}
+.four article:not(.on) .hd{font-size:clamp(1.5rem,2vw,2.4rem);line-height:1.5}.four .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--ease)}.four .on .fold{grid-template-rows:1fr}.four .fold>div{overflow:hidden;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}.four .on .fold>div{visibility:visible;opacity:1;transition:opacity .5s .35s,visibility 0s}
+.four .cols{width:calc((100vw - var(--gut))*.4915 - 4.2vw);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px 2.6vw;padding-top:8px}.four .cols p{max-width:27rem}
+.four .cols dl>div{display:grid;grid-template-columns:7.4rem 1fr;gap:10px;padding:5px 0}.four .cols dt{font-weight:500}
+.four .buy{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.four .buy b{font:400 1.9rem/1 var(--display);margin-right:10px}
+.four .btn{background:#fff;color:var(--ink)}.four .btn:hover{background:var(--ink);color:#fff}.four .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.four .btn.line:hover{background:#fff;color:var(--ink)}
+
+#when{background:var(--saffron);padding-block:clamp(64px,8vw,130px);margin-top:clamp(70px,8vw,130px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:36px 6vw}
+.pick{display:flex;flex-direction:column;margin-top:26px}
+.pick button{display:flex;justify-content:space-between;align-items:center;min-height:56px;background:none;border:0;border-top:1.5px solid var(--ink);text-align:left;cursor:pointer;font:400 1.5rem/1.2 var(--display);padding:0 6px 0 0;transition:padding .3s var(--ease),background .2s}
+.pick button:after{content:"";width:14px;height:20px;background:currentColor;clip-path:path("M7 0C8.500 6 14 9 14 13.500A7 6.500 0 0 1 0 13.500C0 9 5.500 6 7 0Z");transform:scale(0);transition:transform .3s var(--ease)}
+.pick button:hover{background:#ffffff59}.pick button[aria-pressed=true]{padding-left:16px;background:#fff}.pick button[aria-pressed=true]:after{transform:none}.pick button:focus-visible,.f button:focus-visible{outline-color:var(--maroon)}
+.advice{background:#fff;padding:clamp(24px,3vw,48px);display:flex;flex-direction:column}
+.advice svg{width:100%;height:clamp(200px,24vw,340px)}.advice svg path{mix-blend-mode:multiply}
+.advice h3{font-size:clamp(1.9rem,3vw,3rem);margin:18px 0 20px;min-height:2.16em}.advice p{max-width:36rem;min-height:6.4em}.advice .go{margin-top:20px}
+
+#wear{padding-top:clamp(70px,8vw,130px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 3vw}
+.three img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;margin-bottom:20px}.three h3{font-size:2.1rem;margin-bottom:12px}.three p{max-width:25rem}.three li:nth-child(2){margin-top:clamp(0px,5vw,84px)}
+.say2{margin-top:clamp(40px,5vw,76px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 5vw;align-items:center;border-block:2px solid var(--ink);padding:26px 0 30px}.say2 .ar{font-size:clamp(3rem,6vw,6.4rem);line-height:1.2}.say2 p{max-width:32rem;font-size:1.1rem}
+
+#made{background:var(--maroon);color:#fff;padding-block:clamp(64px,8vw,130px);margin-top:clamp(70px,8vw,130px)}
+#threads{display:flex;height:clamp(120px,15vw,210px);gap:1.5px}#threads i{flex:1 1 0;background:var(--k);opacity:1;transition:opacity .3s,transform .4s var(--ease);transform-origin:bottom}
+#threads.pickd i:not(.on){opacity:.22}#threads i.on{transform:none}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 2.4vw;margin-top:28px;counter-reset:s}
+.steps li{border-top:8px solid var(--k);padding-top:14px;counter-increment:s}.steps h3{font-size:1.6rem;margin-bottom:4px}.steps h3:before{content:counter(s) ". "}.steps b{font-weight:500;display:block;margin:4px 0 10px}
+
+#inside{padding-block:clamp(70px,8vw,130px)}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.f button{min-height:46px;padding:0 20px;border:0;background:#f0e8ea;border-radius:9px;cursor:pointer;transition:background .2s,color .2s}.f button:hover{background:#e2d2d7}.f button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tbl{overflow-x:auto}.tbl table{border-collapse:collapse;width:100%;min-width:680px}.tbl th{text-align:left;font-weight:500;padding:12px 18px 12px 0}.tbl td{padding:15px 18px 15px 0;border-top:1.5px solid #2c061333;vertical-align:baseline;transition:opacity .25s}.tbl td:first-child{font:400 1.5rem/1.2 var(--display);white-space:nowrap}
+.tbl tr.off td{opacity:.22}.dots{display:flex;flex-wrap:wrap;gap:4px 14px}.dots span{display:inline-flex;align-items:center;gap:7px}.dots span:before{content:"";width:12px;height:17px;background:var(--k);clip-path:path("M6 0C7.300 5 12 7.700 12 11.300A6 5.700 0 0 1 0 11.300C0 7.700 4.700 5 6 0Z")}
+.note{margin-top:20px;max-width:44rem}
+
+#bottle{background:var(--foam);padding-block:clamp(64px,8vw,130px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 6vw;align-items:center}
+#bottle svg{width:100%;height:auto;max-height:44rem;display:block}#bottle h2+p{margin:28px 0 30px;max-width:31rem;font-size:1.08rem}
+.rows>div{border-top:1.5px solid color-mix(in srgb,currentColor 45%,transparent);padding:13px 0;display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:4px 20px}.rows dt{font-weight:500}
+#prices{padding-block:clamp(70px,8vw,130px)}
+.goods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 3vw}.goods li{border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;align-items:flex-start}.goods b{font:400 clamp(2.4rem,4vw,3.8rem)/1 var(--display);margin:0 0 14px}.goods b small{font:350 1rem var(--body)}.goods p{margin:10px 0 22px;flex:1}
+
+#visit{background:var(--leaf);color:var(--moss);padding-block:clamp(64px,8vw,130px)}#visit .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 5vw}#visit h3{margin-bottom:16px}#visit .rows>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}#visit .rows.h>div{grid-template-columns:minmax(0,1fr) auto}
+#visit .day{margin-top:clamp(36px,4vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 4vw}#visit .day h3{font-size:1.55rem;margin-bottom:10px}#visit .day p{max-width:24rem}
+#ask{padding-block:clamp(70px,8vw,130px) clamp(80px,10vw,150px)}.qs{columns:2;column-gap:5vw}.qs details{break-inside:avoid;border-top:1.5px solid var(--ink)}
+.qs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:18px;align-items:center;min-height:66px;font:400 1.42rem/1.25 var(--display)}.qs summary::-webkit-details-marker{display:none}.qs summary:after{content:"";flex:none;width:12px;height:17px;background:var(--maroon);clip-path:path("M6 0C7.300 5 12 7.700 12 11.300A6 5.700 0 0 1 0 11.300C0 7.700 4.700 5 6 0Z");transition:transform .3s var(--ease)}.qs details[open] summary:after{transform:rotate(180deg)}.qs p{padding:0 34px 22px 0;max-width:36rem}
+.dip{display:block;width:100%;height:clamp(60px,11vw,170px);margin-top:-2px;position:relative;z-index:2}
+
+/* make your own */
+#yours{position:relative;padding:46svh var(--gut) 34svh;align-items:flex-end;touch-action:pan-y;cursor:grab}#yours.held{cursor:grabbing}
+.panel{width:min(34rem,45vw);background:#fff;color:var(--ink);cursor:auto;padding:0 clamp(22px,2.4vw,38px) clamp(22px,2.4vw,34px);touch-action:auto}
+.panel:before{content:"";display:block;height:20px;margin:0 calc(-1*clamp(22px,2.4vw,38px)) clamp(20px,2vw,30px);background:var(--saduh) left center/auto 100%}
+.panel h2{font-size:clamp(2.1rem,3.3vw,3.2rem);margin-bottom:22px}
+.panel fieldset{margin-top:16px}.panel legend,.panel .lab{font-weight:500;margin-bottom:8px;display:block}
+.set{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:6px}
+.set label{position:relative;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:10px 11px 9px;min-height:62px;background:#f5eff0;line-height:1.15;font-size:.95rem;border-radius:9px;transition:background .2s,color .2s}
+.set label small{font-size:.85rem}.set label i{width:16px;height:22px;background:var(--k);clip-path:path("M8 0C9.700 6.500 16 10 16 14.600A8 7.400 0 0 1 0 14.600C0 10 6.300 6.500 8 0Z")}.set label i.sq{clip-path:none;width:22px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #2c061355}.set label i.ro{clip-path:none;width:22px;border-radius:50%;box-shadow:inset -3px -3px 6px #0003}
+.set input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}.set label:hover{background:#eadfe2}.set label:has(:checked){background:var(--maroon);color:#fff}.set label:has(:focus-visible){outline:3px solid var(--saffron);outline-offset:2px}
+.name input{width:100%;height:56px;border:1.5px solid var(--ink);border-radius:9px;background:#fff;padding:0 16px;font:400 1.6rem var(--display)}.name input::placeholder{color:#2c061399}
+.name small{display:block;margin-top:7px;font-size:.92rem}
+.wrap{display:flex;gap:12px;align-items:center;margin-top:14px;cursor:pointer;min-height:44px}.wrap input{width:22px;height:22px;accent-color:var(--maroon);flex:none;margin:0}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;border-top:1.5px solid var(--ink);padding-top:18px}.sum output{font:400 2.3rem/1 var(--display)}
+.turnit{position:absolute;left:calc(29vw - 7.5rem);width:15rem;text-align:center;color:#fff;bottom:calc(34svh - 2px);background:#2c0613cc;padding:7px 0;border-radius:9px;pointer-events:none}
+
+/* bag */
+#shade{position:fixed;inset:0;z-index:39;background:#2c0613a6;opacity:0;visibility:hidden;transition:.35s}.shop #shade{opacity:1;visibility:visible}
+#bag{position:fixed;z-index:40;top:0;bottom:0;right:0;width:min(30rem,100vw);background:#fff;transform:translateX(102%);visibility:hidden;transition:transform .55s var(--ease),visibility 0s .55s;display:flex;flex-direction:column;overflow:auto}.shop #bag{transform:none;visibility:visible;transition:transform .55s var(--ease),visibility 0s}
+#bag header{display:flex;justify-content:space-between;align-items:center;padding:22px 26px 14px}#bag header h2{font-size:2.4rem;outline:none}#bag .x{min-height:46px;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#items{flex:1 0 auto;padding:0 26px}#items li{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:4px 18px;border-top:1.5px solid #2c061333;padding:16px 0;align-items:start}#items svg{width:74px;height:104px;grid-row:1/3}#items h3{font-size:1.5rem}#items p{font-size:.95rem;line-height:1.45}#items .pr{font:400 1.3rem/1.3 var(--display);white-space:nowrap}
+.qty{grid-column:2/-1;display:flex;align-items:center;gap:4px}.qty button{width:44px;height:44px;border:0;border-radius:9px;background:#f0e8ea;cursor:pointer;font-size:1.2rem}.qty button:hover{background:#e2d2d7}.qty span{min-width:34px;text-align:center;font-variant-numeric:tabular-nums}.qty .rm{width:auto;padding:0 10px;margin-left:auto;background:none;font-size:.95rem;text-decoration:underline;text-underline-offset:4px}
+#bag .none{padding:26px 26px 40px}#bag .none .btn{margin-top:18px}
+#bag .end{position:sticky;bottom:0;background:var(--foam);padding:18px 26px 24px}#bag .end div{display:flex;justify-content:space-between;padding:4px 0}#bag .end .t{font:400 2rem/1.2 var(--display);padding:6px 0 12px}#bag .end .btn{width:100%}#bag .end p{font-size:.92rem;margin-top:10px}
+
+footer{background:var(--ink);color:#fff;position:relative;z-index:2;padding:0 var(--gut) 44px;overflow:hidden}
+footer:before{content:"";display:block;height:26px;margin:0 calc(-1*var(--gut));background:var(--saduh) left center/auto 100%}
+footer .big{font-size:clamp(9rem,33vw,34rem);line-height:1.16;text-align:center;color:var(--saffron);margin:0 0 -.02em}
+.foot{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px 4vw}.foot p{max-width:34rem}.foot p+p{margin-top:1em}.foot h3{font-size:1.4rem;margin-bottom:6px}.foot li a{display:inline-block;padding:7px 0;text-decoration:none}.foot li a:hover{text-decoration:underline;text-underline-offset:4px}
+
+@media(min-width:821px) and (max-width:1180px){.top nav{gap:18px;font-size:.95rem}.top nav a[href="#inside"]{display:none}.say .notes{gap:12px;font-size:.95rem}.box dl>div{grid-template-columns:minmax(0,1fr);gap:0}.four .cols{grid-template-columns:minmax(0,1fr)}.four .cols dl,.four article:not(.on) .ar{display:none}.four img{width:max(100%,60vw)}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.goods{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{width:46vw}.turnit{left:calc(24vw - 7.5rem)}.set label{font-size:.88rem;padding-inline:8px}.foot{grid-template-columns:repeat(3,minmax(0,1fr))}.foot>div:first-child{grid-column:1/-1}}
+@media(min-width:821px) and (max-height:900px){.panel fieldset{margin-top:11px}.panel h2{font-size:2.1rem;margin-bottom:16px}.set label{min-height:54px;padding-block:7px}.name input{height:48px}.wrap{margin-top:8px}.sum{margin-top:8px;padding-top:12px}}
+@media(min-width:821px) and (max-height:740px){.say .ar{font-size:clamp(6rem,11.500vw,10rem)}.say p{font-size:1.02rem;margin-top:12px}.say .notes{margin:16px 0 20px}#drop h1{font-size:clamp(3rem,6.6vw,5.6rem)}.panel fieldset{margin-top:11px}.panel h2{font-size:1.9rem;margin-bottom:14px}.set label{min-height:54px;padding-block:7px}.name input{height:48px}}
+.four article:not(.on) .hd .ar{white-space:nowrap}
+@media(max-width:820px){
+ :root{--gut:20px;--rw:54px;--rr:14px}body{font-size:16px}
+ .top{padding-block:12px}.top nav .far{display:none}.top nav{gap:10px}.top .few{display:inline-flex}.mark{font-size:1.8rem}
+ #ribbon{height:142px}#ribbon .cloth{transform:none!important}#ribbon button{height:46px;left:-5px;right:-5px;font-size:.88rem}#ribbon .b{top:14px}#ribbon .m{top:68px}.moved.tuck:not(.open) #ribbon{transform:translateY(-54px)}
+ #sheet{overflow:auto}#bands{flex:1 0 auto}#bands li{min-height:74px}#bands a{grid-template-columns:minmax(0,1fr) auto;padding:0 20px!important;font-size:2.2rem}#bands li:first-child a{padding-right:90px!important}#bands a span{display:none}
+ #more{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}#more .btn{grid-column:1/-1;grid-row:auto;margin-top:12px;order:9}
+ .stop,.stop.r{align-items:stretch;padding-block:70svh 26svh;gap:44svh}.stop .say,.box,.panel{width:100%}.say p{font-size:1.02rem;margin-top:12px}.say .ar{font-size:5rem}.say .notes{margin:18px 0 20px;gap:12px;font-size:.94rem}.say .btn{width:100%}
+ #drop .say{width:100%;padding-bottom:34px}#drop .say p{font-size:1.04rem}.go{align-self:stretch}.go .btn{flex:1 1 auto}
+ .box dl>div{grid-template-columns:minmax(0,1fr);gap:0}
+ .head,#why,#when,#bottle,.three,#visit .two,#visit .day,.say2{grid-template-columns:minmax(0,1fr)}#why dl,.goods{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}.three li:nth-child(2){margin-top:0}
+ .four{display:block;height:auto}.four article{height:auto}.four{margin-right:0}.four img{position:static;transform:none;width:100%;height:auto;aspect-ratio:1/1;display:block}.four .in{position:relative}.four .cols{width:100%;grid-template-columns:minmax(0,1fr)}.four .buy .btn{flex:1 1 auto}
+  #threads{gap:0;height:130px}.tbl{overflow:visible}.tbl table{min-width:0}.tbl table,.tbl tbody,.tbl tr,.tbl td{display:block}.tbl thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;border-top:1.5px solid #2c061333;padding:14px 0}.tbl td{border:0;padding:0}.tbl td:nth-child(2),.tbl td:nth-child(3){grid-column:1/-1}.tbl td:nth-child(4){grid-column:2;grid-row:1}.tbl td:nth-child(3){font-weight:500}
+ .advice h3,.advice p{min-height:0}.steps{grid-template-columns:minmax(0,1fr)}.qs{columns:1}
+ #visit .rows>div{grid-template-columns:minmax(0,1fr) auto}#visit .rows>div dd:nth-child(2){grid-column:1;grid-row:2}#visit .rows>div dd:last-child{grid-column:2;grid-row:1}
+ .rows>div{grid-template-columns:minmax(0,1fr);gap:0}
+ #yours{padding-block:52svh 60px}.turnit{left:calc(50% - 7.5rem);bottom:auto;top:calc(52svh - 56px)}.set.wide{--n:2!important}
+ .foot{grid-template-columns:repeat(2,minmax(0,1fr))}.foot>div:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#perfumes">Skip to the perfumes</a>
+<picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-tall.jpg"><img id="poster" src="img/poster.jpg" width="1600" height="900" alt="" fetchpriority="high"></picture>
+<canvas id="sea" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="mark" href="#drop" aria-label="Qatra, back to the top"><svg viewBox="0 0 26 40" fill="currentColor" aria-hidden="true"><path d="M13 0C15.500 12 26 18 26 27.500A13 12.500 0 0 1 0 27.500C0 18 10.500 12 13 0Z"/></svg>Qatra</a>
+  <nav aria-label="Main"><a class="far" href="#perfumes">Perfumes</a><a class="far" href="#when">What to wear</a><a class="far" href="#inside">Ingredients</a><a class="far" href="#visit">Visit</a><button class="far" type="button" data-bag>Bag (<span data-count>0</span>)</button><a class="btn far" href="#yours">Build your bottle</a><button class="btn few" type="button" data-menu>Menu</button></nav>
+</header>
+
+<div id="ribbon"><div class="hang"><div class="cloth"><div class="fringe"></div></div></div><button class="m" type="button" data-menu aria-expanded="false" aria-controls="sheet">Menu</button><button class="b" type="button" data-bag>Bag<b data-count>0</b></button></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <ul id="bands"></ul><div class="warp"></div>
+  <nav id="more" aria-label="More pages"><a href="#pearl">The pearl</a><a href="#why">Why four</a><a href="#perfumes">The four perfumes</a><a href="#when">What to wear when</a><a class="btn" href="#yours">Build your bottle</a><a href="#made">How it’s made</a><a href="#inside">Ingredients</a><a href="#prices">Prices and refills</a><a href="#visit">Visit and delivery</a></nav>
+</div>
+
+<main>
+<section class="stop" id="drop" data-k="0"><div class="say">
+  <h1>A country in one drop</h1>
+  <p>Qatra is Arabic for a drop. It’s written with the letters of Qatar and one more. We picked four places and seasons from this coast and made a perfume out of each.</p>
+  <div class="go"><a class="btn" href="#yours">Build your bottle</a><a class="btn line" href="#perfumes">See the four perfumes</a></div>
+</div><div class="box"><h3>What’s standing on the sand</h3><dl><div><dt>The glass</dt><dd>One solid block with no label. The name is cut into the front, and it can be yours instead of ours.</dd></div><div><dt>The drop</dt><dd>Fifty millilitres of perfume in a hollow in the middle. Scroll quickly and it sways.</dd></div><div><dt>The stopper</dt><dd>A sphere of mother-of-pearl, for the trade this coast lived on before oil and gas.</dd></div><div><dt>The colour beside it</dt><dd>Sunlight passes through the perfume and lands on the sand. It changes with every scent, so keep an eye on it.</dd></div></dl></div></section>
+
+<section class="stop" id="khor" data-k="1"><div class="say">
+  <span class="ar" lang="ar" aria-hidden="true">خور</span>
+  <h2>Khor, salt and neroli</h2>
+  <p>Drive south until the road gives up and the dunes walk straight into the sea. This is that place before ten in the morning: salt on warm stone, orange blossom, and driftwood that’s been out in the sun for years.</p>
+  <dl class="notes"><div><dt>First</dt><dd>Sea salt, bitter orange leaf</dd></div><div><dt>Then</dt><dd>Neroli, wet stone</dd></div><div><dt>Hours later</dt><dd>Driftwood, white musk</dd></div></dl>
+  <button class="btn" type="button" data-add="khor">Add Khor, QAR 690</button>
+</div><div class="box sea"><h3>The sea that came inland</h3><dl><div><dt>Where</dt><dd>Khor Al Adaid, about 80 km from Doha. You go by four-wheel drive with the tyres let down, because the last part is all dune.</dd></div><div><dt>What it is</dt><dd>Tide water that found a way in through a narrow channel and filled a basin between the dunes. Look across and you’re looking at Saudi Arabia.</dd></div><div><dt>Who looks after it</dt><dd>It’s a nature reserve, and it’s on the tentative list for UNESCO World Heritage.</dd></div><div><dt>What we took</dt><dd>The salt you can still taste on your lips an hour after you’ve left.</dd></div></dl></div></section>
+
+<section class="stop r" id="souq" data-k="2"><div class="say">
+  <span class="ar" lang="ar" aria-hidden="true">سوق</span>
+  <h2>Souq, saffron and rose</h2>
+  <p>Late afternoon in the spice lanes, when the sacks are open and the sun comes in sideways. You get saffron first, then cardamom, then a rose that somebody has just carried past.</p>
+  <dl class="notes"><div><dt>First</dt><dd>Saffron, green cardamom</dd></div><div><dt>Then</dt><dd>Rose, pale-roast coffee</dd></div><div><dt>Hours later</dt><dd>Amber, sandalwood</dd></div></dl>
+  <button class="btn" type="button" data-add="souq">Add Souq, QAR 690</button>
+</div><div class="box saf"><h3>On the counter</h3><dl><div><dt>Saffron</dt><dd>The red threads are the stigmas of a crocus. There are three in each flower and they’re picked by hand.</dd></div><div><dt>Cardamom</dt><dd>Crushed into Arabic coffee, which is why the whole lane smells awake.</dd></div><div><dt>Rose</dt><dd>Picked at first light. Once the day warms up, the oil starts to leave the petals.</dd></div><div><dt>Coffee</dt><dd>Roasted pale, poured from a brass dallah into a cup with no handle. Tilt the cup from side to side when you’ve had enough.</dd></div></dl></div></section>
+
+<section class="stop" id="majlis" data-k="3"><div class="say">
+  <span class="ar" lang="ar" aria-hidden="true">مجلس</span>
+  <h2>Majlis, oud and smoke</h2>
+  <p>The majlis is the room, or the tent, where guests are received. Coffee goes round, then dates, then the burner with a chip of oud on the coal. You lean in and let the smoke into your sleeves.</p>
+  <dl class="notes"><div><dt>First</dt><dd>Clove, smoked date</dd></div><div><dt>Then</dt><dd>Oud, worn leather</dd></div><div><dt>Hours later</dt><dd>Frankincense, labdanum</dd></div></dl>
+  <button class="btn" type="button" data-add="majlis">Add Majlis, QAR 690</button>
+</div><div class="box mar"><h3>When the burner comes round</h3><dl><div><dt>The mabkhara</dt><dd>The four-legged burner beside the bottle. The coal sits on top and the wood sits on the coal.</dd></div><div><dt>Your turn</dt><dd>It’s passed from guest to guest, like the coffee and the dates before it. Hold it low and let the smoke rise into your clothes.</dd></div><div><dt>Why cloth</dt><dd>Fabric keeps smoke far longer than skin does. A scarf can still smell of it the next morning.</dd></div><div><dt>The rug</dt><dd>Al Sadu, woven on a ground loom by Bedouin women. The ribbon at the edge of this page is drawn from it.</dd></div></dl></div></section>
+
+<section class="stop r" id="wasm" data-k="4"><div class="say">
+  <span class="ar" lang="ar" aria-hidden="true">وسم</span>
+  <h2>Wasm, the first rain</h2>
+  <p>For most of the year the sand here is dry. Then the first storm of the cool season comes over, and within days there’s green on the ground. This is that hour: wet dust, crushed leaves and a flower nobody planted.</p>
+  <dl class="notes"><div><dt>First</dt><dd>Rain on dust, sidr leaf</dd></div><div><dt>Then</dt><dd>Wild geranium, fig</dd></div><div><dt>Hours later</dt><dd>Vetiver, damp earth</dd></div></dl>
+  <button class="btn" type="button" data-add="wasm">Add Wasm, QAR 690</button>
+</div><div class="box lea"><h3>Fifty-two days of Al Wasmi</h3><dl><div><dt>The season</dt><dd>16 October to 6 December. It takes its name from the wasm, the mark the first rain leaves on the ground.</dd></div><div><dt>The truffles</dt><dd>After good rain, people drive out to look for desert truffles pushing up through the sand.</dd></div><div><dt>The flowers</dt><dd>They come up, bloom and drop their seed within weeks, then wait underground for next year.</dd></div><div><dt>The sidr</dt><dd>The tree that’s green anyway. We crush its leaves for the opening of this perfume.</dd></div></dl></div></section>
+
+<section class="stop" id="pearl" data-k="5"><div class="say">
+  <span class="ar" lang="ar" aria-hidden="true">لؤلؤ</span>
+  <h2>The stopper is a pearl</h2>
+  <p>Before oil and gas, families on this coast lived on what a diver could bring up on one breath. So the last thing we put on the bottle is a sphere of mother-of-pearl, turned and polished until it holds the sky.</p>
+</div><div class="box"><h3>On a pearling boat</h3><dl><div><dt>The diver</dt><dd>Went down with a clip on his nose, a net basket for the oysters and a weight on his foot to take him to the bottom.</dd></div><div><dt>The saib</dt><dd>Stayed on deck holding the diver’s rope, and pulled him up the moment he felt a tug.</dd></div><div><dt>The nakhoda</dt><dd>The captain. He chose where to dive and when to go home.</dd></div><div><dt>The season</dt><dd>About four months, through the hottest part of the year.</dd></div></dl></div></section>
+
+<div class="solid" id="solid">
+  <svg class="dune" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 150C180 142 330 96 470 40C500 74 560 112 660 122C820 138 980 92 1130 18C1168 62 1270 112 1440 120V170H0Z"/></svg>
+  <section id="why" class="pad">
+    <h2>Four perfumes, and no plans for a fifth</h2>
+    <div><p>Most perfume houses bring out something new every season. We’d rather get four right. Each one began with a place we could walk to, or a time of year we could wait for, and stayed on the bench until somebody who grew up here smelled it blind and named the place.</p><p>They’re mixed, cut, filled and packed in one workshop in Doha by nine people. If you come in on the right day you can watch your own name being cut into the glass, and you’re welcome to complain about the handwriting.</p><p>All four are made at 22 per cent perfume oil. That’s strong enough to last through a dinner outdoors, and quiet enough for an office with the windows shut.</p></div>
+    <dl><div><dt>4</dt><dd>perfumes, each named after a place or a season</dd></div><div><dt>98</dt><dd>days from the first sack of petals to a full bottle</dd></div><div><dt>22%</dt><dd>perfume oil in every one of them</dd></div><div><dt>1</dt><dd>bottle to buy. After that, you refill it</dd></div></dl>
+  </section>
+
+  <section id="perfumes">
+    <header class="head pad"><h2>The four, side by side</h2><p>Every bottle holds 50 ml and comes with the pearl stopper. Prices are samples for this concept, and nothing on this site is really for sale.</p></header>
+    <div class="four" id="four"></div>
+  </section>
+
+  <section id="when" class="pad">
+    <div><h2>What are you dressing for?</h2><div class="pick" id="pick" role="group" aria-label="Occasion"></div></div>
+    <div class="advice" aria-live="polite"><svg id="drops" viewBox="0 0 600 260" role="img"></svg><h3 id="at"></h3><p id="ad"></p><div class="go" id="ab"></div></div>
+  </section>
+
+  <section id="wear" class="pad">
+    <header class="head"><h2>How it’s worn here</h2><p>In the Gulf, perfume goes on in layers and the order matters. It takes about five minutes, and you’ll still know it’s there at midnight.</p></header>
+    <ol class="three">
+      <li><img src="img/oil.jpg" width="900" height="1125" loading="lazy" alt="The amber drop of perfume inside its block of glass, close up"><h3>Start with oil</h3><p>A touch of perfume oil on the pulse: wrists, neck, behind the ears. Skin warms it slowly, so this is the layer people notice when they greet you.</p></li>
+      <li><img src="img/smoke.jpg" width="900" height="1125" loading="lazy" alt="An incense burner with brass studs smoking on a woven rug at night"><h3>Then the smoke</h3><p>Stand your clothes over the burner for a minute, or hold it low and let the smoke climb into your sleeves. Cloth carries this layer all evening.</p></li>
+      <li><img src="img/spray.jpg" width="900" height="1125" loading="lazy" alt="Rose petals, saffron threads and cardamom pods in the air around the bottle"><h3>Spray last</h3><p>Two or three sprays over everything, from an arm’s length away. It’s the lightest layer, the first one you smell and the first to leave.</p></li>
+    </ol>
+    <div class="say2"><span class="ar" lang="ar">ما عقب العود قعود</span><p>“After the oud, no more sitting.” It’s a Gulf saying. When the burner has been round, the evening is over, and it’s your cue to thank the host and go.</p></div>
+  </section>
+
+  <section id="made">
+    <header class="head pad"><h2>Ninety-eight days, one thread for each</h2><p>Most of what happens in the workshop is waiting. Point at a step to see how much of the time it takes.</p></header>
+    <div class="pad"><div id="threads" aria-hidden="true"></div><ol class="steps" id="steps"></ol></div>
+  </section>
+
+  <section id="inside" class="pad">
+    <header class="head"><h2>What’s in them</h2><p>Twelve materials do most of the work. Some come from down the road, some from a long way off, and two are made in a lab because the natural version costs an animal or can’t be bottled.</p></header>
+    <div class="f" id="filter" role="group" aria-label="Show ingredients in"></div>
+    <div class="tbl" tabindex="0" role="region" aria-label="Ingredients"><table><thead><tr><th>Ingredient</th><th>What it smells like</th><th>Where ours comes from</th><th>You’ll find it in</th></tr></thead><tbody id="ing"></tbody></table></div>
+    <p class="note">All four contain alcohol and natural allergens such as linalool, limonene, citronellol and geraniol. If your skin reacts easily, ask for the sample set first and try one on your wrist for a day.</p>
+  </section>
+
+  <section id="bottle" class="pad">
+    <svg id="cut" viewBox="34 84 636 612" role="img" aria-label="Front view of the bottle with its measurements: 73 millimetres wide, 97 to the shoulder and 135 with the stopper"></svg>
+    <div><h2>A bottle you keep</h2><p>It’s a heavy thing. Put it down gently. The glass is the expensive part, so we made it to last longer than the perfume, and we refill it for a little over half the price.</p>
+    <dl class="rows"><div><dt>Weight</dt><dd>About 830 g empty, most of it solid glass</dd></div><div><dt>Holds</dt><dd>50 ml, or roughly 600 sprays</dd></div><div><dt>Spray</dt><dd>The stopper lifts off and the pump is hidden in the collar</dd></div><div><dt>Cut name</dt><dd>Up to 12 letters, sandblasted 0.4 mm into the front</dd></div><div><dt>Glass</dt><dd>Clear, smoke, sea or rose</dd></div><div><dt>Refill</dt><dd>Unscrew the collar. We rinse it, fill it and polish the glass while you wait</dd></div></dl></div>
+  </section>
+
+  <section id="prices" class="pad">
+    <header class="head"><h2>Start small, or don’t</h2><p>If you’ve never smelled any of them, begin with the sample set. Its price comes off your first bottle.</p></header>
+    <ul class="goods" id="goods"></ul>
+  </section>
+
+  <section id="visit" class="pad">
+    <header class="head"><h2>Come and smell them</h2><p>The workshop is in Msheireb, in the middle of Doha, a few minutes on foot from the spice lanes. The shop is at the front and the still is at the back.</p></header>
+    <div class="two">
+      <div><h3>Opening hours</h3><dl class="rows h"><div><dt>Saturday to Thursday</dt><dd>10:00 to 22:00</dd></div><div><dt>Friday</dt><dd>16:00 to 23:00</dd></div><div><dt>Ramadan</dt><dd>20:00 to 01:00</dd></div><div><dt>Glass cutting, open to watch</dt><dd>Tuesday, 17:00</dd></div></dl></div>
+      <div><h3>Delivery</h3><dl class="rows"><div><dt>Doha</dt><dd>Same day if you order by 14:00</dd><dd>QAR 25</dd></div><div><dt>Rest of Qatar</dt><dd>Next day</dd><dd>QAR 35</dd></div><div><dt>Gulf countries</dt><dd>3 to 4 days</dd><dd>QAR 90</dd></div><div><dt>Everywhere else</dt><dd>5 to 8 days</dd><dd>QAR 160</dd></div></dl></div>
+    </div>
+    <div class="day"><div><h3>You’ll get coffee first</h3><p>Then paper strips, then skin. Try two at most in one visit. After that your nose stops telling the truth.</p></div><div><h3>Wear it out of the door</h3><p>Go for a walk with it. A perfume needs about twenty minutes to stop introducing itself and settle down.</p></div><div><h3>Come back for the name</h3><p>Cutting takes fifteen minutes. Write it down for us in the letters you want, and check the spelling twice.</p></div></div>
+  </section>
+
+  <section id="ask" class="pad">
+    <header class="head"><h2>Questions we hear a lot</h2></header>
+    <div class="qs">
+      <details><summary>How long does it last?</summary><p>On skin, six to nine hours. Khor is the shortest and Majlis the longest. On cloth, you may still find it the next day.</p></details>
+      <details><summary>Are they for men or women?</summary><p>Whoever is wearing them. In our shop Souq goes home with grandfathers about as often as with brides.</p></details>
+      <details><summary>Do you use real oud?</summary><p>Yes, from trees grown on plantations for this purpose. Wild agarwood is protected and we don’t buy it.</p></details>
+      <details><summary>Do you test on animals, or use anything from them?</summary><p>No to both. The musk is made in a lab.</p></details>
+      <details><summary>Can I have my name in Arabic if I don’t write Arabic?</summary><p>Yes. Send it to us in English letters and we’ll reply with the Arabic spelling for you to approve before we cut anything.</p></details>
+      <details><summary>Can I return a bottle with a name on it?</summary><p>Not unless we made a mistake. Everything else can come back within 14 days if it hasn’t been opened.</p></details>
+      <details><summary>How should I store it?</summary><p>Away from sun and heat, which in Doha means indoors and never in the car. A drawer is ideal. It will keep for about three years.</p></details>
+      <details><summary>Can I take it on a plane?</summary><p>The 50 ml bottle is inside the usual 100 ml cabin limit. It’s heavy, so the 10 ml travel spray is the better companion.</p></details>
+    </div>
+  </section>
+</div>
+<svg class="dip" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 0H1440V54C1290 60 1150 100 1010 156C980 118 900 70 780 62C600 50 430 88 280 150C240 104 130 66 0 60Z"/></svg>
+
+<section class="stop" id="yours" data-k="6">
+  <form class="panel" id="make">
+    <h2>Make one with your name on it</h2>
+    <fieldset><legend>Perfume</legend><div class="set wide" id="oScent"></div></fieldset>
+    <fieldset><legend>Glass</legend><div class="set wide" id="oGlass"></div></fieldset>
+    <fieldset><legend>Stopper</legend><div class="set" style="--n:3" id="oCap"></div></fieldset>
+    <fieldset class="name"><label class="lab" for="nm">Name on the front</label><input id="nm" maxlength="12" autocomplete="off" spellcheck="false" dir="auto" placeholder="Noor or نور"><small id="nh">Up to 12 letters, in English or Arabic. QAR 50.</small></fieldset>
+    <label class="wrap"><input type="checkbox" id="gift"> Tie it with a woven Sadu ribbon, QAR 30</label>
+    <div class="sum"><output id="total" for="make"></output><button class="btn" id="addown">Add to bag</button></div>
+  </form>
+  <p class="turnit" id="turnit">Drag the bottle to turn it</p>
+</section>
+</main>
+
+<div id="shade"></div>
+<aside id="bag" role="dialog" aria-modal="true" aria-labelledby="bagh" inert>
+  <header><h2 id="bagh" tabindex="-1">Your bag</h2><button class="x" type="button" data-shut>Close</button></header>
+  <ul id="items"></ul>
+  <div class="none" id="none"><p id="nonet">Nothing in here yet. If you don’t know where to start, the sample set has all four.</p><button class="btn dark" type="button" data-good="set">Add the sample set, QAR 95</button></div>
+  <div class="end" id="end"><div><span>Delivery in Doha</span><span>QAR 25</span></div><div class="t"><span>Total</span><span id="btot"></span></div><button class="btn dark" type="button" id="order">Place a sample order</button><p>This is a concept shop. Nothing is charged and nothing is sent.</p></div>
+</aside>
+
+<footer>
+  <p class="ar big" lang="ar" aria-hidden="true">قطرة</p>
+  <div class="foot">
+    <div><p>Qatra is a concept project. The perfume house, its workshop, its prices and its people are made up. The places, the season and the traditions are real.</p><p>Designed and built by <a href="https://portfolio1-hazel-seven.vercel.app" target="_blank" rel="noopener">Muhammad Aawaiz Ijaz</a>. The bottle, dunes, sea, camp and rain are drawn in code with three.js.</p></div>
+    <div><h3>Perfumes</h3><ul><li><a href="#khor">Khor</a></li><li><a href="#souq">Souq</a></li><li><a href="#majlis">Majlis</a></li><li><a href="#wasm">Wasm</a></li></ul></div>
+    <div><h3>The workshop</h3><ul><li><a href="#made">How it’s made</a></li><li><a href="#inside">Ingredients</a></li><li><a href="#bottle">The bottle</a></li><li><a href="#visit">Visit us</a></li></ul></div>
+    <div><h3>Help</h3><ul><li><a href="#prices">Prices and refills</a></li><li><a href="#visit">Delivery</a></li><li><a href="#ask">Questions</a></li><li><a href="#yours">Build your bottle</a></li></ul></div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+<script src="app.js" defer></script>
+<script src="scene.js" defer></script>
+</body>
+</html>
